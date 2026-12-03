@@ -3,6 +3,8 @@
 Classifying real photographs against AI-generated images with CNNs, plus two experiments on
 what happens when the images are degraded or viewed in the frequency domain.
 
+![dataset samples and their FFT spectra](docs/samples.png)
+
 ## What's in this repo
 
 | Path | Description |
@@ -11,7 +13,7 @@ what happens when the images are degraded or viewed in the frequency domain.
 | `detection_VGGnet .ipynb` | VGG implemented from scratch in PyTorch and trained on the same split |
 | `이미지스팩트럼변환.ipynb` | FFT magnitude-spectrum visualisation; the low-frequency centre can be emphasised to expose generator artefacts |
 | `화질저하.ipynb` | Builds a degraded copy of the dataset (resized to 256 px wide, JPEG quality 20) |
-| `image_data/train/{real,generate}` | Training images — 64 real, 126 generated |
+| `image_data/train/{real,generate}` | Training images — 64 real, 126 generated (stored **after** the frequency transform) |
 | `image_data/test/{real,generative}` | Test images — 36 real, 84 generated |
 
 ## Method
@@ -24,6 +26,10 @@ horizontal flip.
 **VGG branch** — a VGG network written out layer by layer (conv stack → adaptive average
 pool → 4096-d classifier), trained with Adam (`lr = 3e-5`) for 20 epochs, tracking loss and
 accuracy per epoch on train and validation splits.
+
+> **Note on the data** — the images in `image_data/` are not raw photographs: they have already
+> been through the frequency filter above, which is why they look like edge maps. Files prefixed
+> `low_` additionally went through the JPEG degradation step.
 
 **Degradation study** — generated images often carry subtle high-frequency fingerprints.
 `화질저하.ipynb` compresses every image (JPEG quality 20, 256 px wide) so the classifiers can be
