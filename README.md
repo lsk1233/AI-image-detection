@@ -65,15 +65,6 @@ generative models can be inspected directly.
   learning is likely. A larger set with the same subjects in both classes would be the next step.
 - Only two generator families are represented, so generalisation to unseen generators is untested.
 
-## Running it
-
-The notebooks were written for Google Colab (they mount Google Drive at the top). To run
-locally, point `data_path` at `image_data/` and install:
-
-```bash
-pip install torch torchvision opencv-python pillow numpy matplotlib
-```
-
 ---
 
 Part of my portfolio: [lsk1233.github.io](https://lsk1233.github.io)

@@ -62,15 +62,6 @@
   다음 단계입니다.
 - 생성 모델 계열이 두 종류뿐이라, 처음 보는 생성기에 대한 일반화는 검증하지 않았습니다.
 
-## 실행 방법
-
-노트북은 Google Colab 기준으로 작성되어 있습니다(맨 위에서 구글 드라이브를 마운트합니다).
-로컬에서는 `data_path`를 `image_data/`로 바꾸고 아래 패키지를 설치하세요.
-
-```bash
-pip install torch torchvision opencv-python pillow numpy matplotlib
-```
-
 ---
 
 포트폴리오: [lsk1233.github.io](https://lsk1233.github.io)
