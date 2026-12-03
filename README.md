@@ -1,0 +1,48 @@
+# AI-Generated Image Detection
+
+Classifying real photographs against AI-generated images with CNNs, plus two experiments on
+what happens when the images are degraded or viewed in the frequency domain.
+
+## What's in this repo
+
+| Path | Description |
+| --- | --- |
+| `detection_Resnet.ipynb` | ResNet-18 (ImageNet-pretrained) classifier — feature extraction and fine-tuning |
+| `detection_VGGnet .ipynb` | VGG implemented from scratch in PyTorch and trained on the same split |
+| `이미지스팩트럼변환.ipynb` | FFT magnitude-spectrum visualisation; the low-frequency centre can be emphasised to expose generator artefacts |
+| `화질저하.ipynb` | Builds a degraded copy of the dataset (resized to 256 px wide, JPEG quality 20) |
+| `image_data/train/{real,generate}` | Training images — 64 real, 126 generated |
+| `image_data/test/{real,generative}` | Test images — 36 real, 84 generated |
+
+## Method
+
+**ResNet-18 branch** — torchvision's pretrained `resnet18`; the backbone can be frozen for
+feature extraction or unfrozen for full fine-tuning, with Adam on the classifier head and
+cross-entropy loss, 13 epochs. Augmentation: resize 256 → `RandomResizedCrop(224)` →
+horizontal flip.
+
+**VGG branch** — a VGG network written out layer by layer (conv stack → adaptive average
+pool → 4096-d classifier), trained with Adam (`lr = 3e-5`) for 20 epochs, tracking loss and
+accuracy per epoch on train and validation splits.
+
+**Degradation study** — generated images often carry subtle high-frequency fingerprints.
+`화질저하.ipynb` compresses every image (JPEG quality 20, 256 px wide) so the classifiers can be
+re-tested on low-quality inputs, closer to what is actually shared online. The `low_*`
+filenames in `image_data/test` come from this step.
+
+**Frequency study** — `이미지스팩트럼변환.ipynb` takes a 2-D FFT of each image, shifts the
+spectrum to the centre, and plots its magnitude, so that the periodic artefacts left by
+generative models can be inspected directly.
+
+## Running it
+
+The notebooks were written for Google Colab (they mount Google Drive at the top). To run
+locally, point `data_path` at `image_data/` and install:
+
+```bash
+pip install torch torchvision opencv-python pillow numpy matplotlib
+```
+
+---
+
+Part of my portfolio: [lsk1233.github.io](https://lsk1233.github.io)
